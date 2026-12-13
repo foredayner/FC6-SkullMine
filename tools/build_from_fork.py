@@ -9,7 +9,7 @@ kubejs/startup_scripts/skullmine and kubejs/server_scripts/skullmine are hand-wr
 What it changes on the way:
 - 9 floors: the cavern surface (cavern_top) plus one 16-block floor per cave biome, 144 blocks high.
 - No mobs: every spawner list is emptied, monster rooms and the mob structures are left out.
-- Only vanilla blocks, Farmer's Delight rope and the society blocks this pack registers are used in worldgen.
+- Only vanilla blocks, the Quark rope and the society blocks this pack registers are used in worldgen.
 - Loot tables and tags only keep items this pack registers or vanilla items.
 """
 import json
@@ -78,6 +78,7 @@ REPLACE = {
     "vintagedelight:salt": "minecraft:calcite",
     "minecraft:pale_moss_block": "minecraft:moss_block",
     "minecraft:pale_moss_carpet": "minecraft:moss_carpet",
+    "farmersdelight:rope": "quark:rope",  # FC6 has Quark, not Farmer's Delight
 }
 # Features that are left out of every biome.
 DROP_FEATURES = {
@@ -94,7 +95,7 @@ DROP_FEATURES = {
     "society:umbra_barrens/uni_geode",
     "society:glow_shrooms_extra",
 }
-OK_NAMESPACES = ("minecraft:", "society:", "farmersdelight:")
+OK_NAMESPACES = ("minecraft:", "society:", "quark:")
 
 # Items this pack registers (keep in sync with startup_scripts/skullmine/skullmine_items.js).
 GEODE = ["allanite", "calcite_gem", "celestine", "granite_slate", "jagoite", "jamborite", "limestone_pebble",

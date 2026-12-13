@@ -64,7 +64,7 @@
         "provider": {
           "type": "minecraft:simple_state_provider",
           "state": {
-            "Name": "farmersdelight:rope",
+            "Name": "quark:rope",
             "Properties": {
               "east": "false",
               "north": "false",

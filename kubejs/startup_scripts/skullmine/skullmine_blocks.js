@@ -5,7 +5,8 @@ console.info("[FC6-SkullMine] skullmine_blocks.js loaded");
 // kubejs/startup_scripts/skullCavern/skullCavern.js. Changes for FC6-SkullMine:
 // - settings and helpers live in skullmine_globals.js;
 // - quark/atmospheric textures replaced with vanilla ones; Create/Oreganized ores replaced with vanilla ores;
-// - leaving the cavern gives no experience.
+// - leaving the cavern gives no experience;
+// - the ropes between floors are Quark ropes (quark:rope) instead of Farmer's Delight ropes.
 
 // The Skull Cavern (ported from the 1.20.1 registerBlocks.js, globalBlockEntityHandlers.js,
 // skullCavernChunkManager.js, skullCavernSleep.js and globalServer.js; #16).
@@ -153,7 +154,7 @@ global.handleSkullCavernRegen = (level, block) => {
   if (!parity) return null;
   if (String(parity.getInt("toggleBit")) === global.getBlockProperty(block, "chunkbit")) return null;
   let below = block.getPos().below(2);
-  let hasRope = String(level.getBlock(below).id) === "farmersdelight:rope";
+  let hasRope = String(level.getBlock(below).id) === "quark:rope";
   let newBlock = global.rollSkullCavernRock(Number(global.getBlockProperty(block, "type")), hasRope);
   block.set(newBlock);
   return newBlock;

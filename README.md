@@ -12,9 +12,9 @@ KubeJS 스크립트와 데이터만으로 되어 있어서, 모드팩의 `kubejs
 |---|---|---|
 | KubeJS, Rhino | O | 스크립트 실행 |
 | **LootJS** (NeoForge 1.21.1) | X → 추가 필요 | 광석 추가 드롭(전 정동석, 얼어붙은 정동석, 프리즈매틱 샤드) |
-| Farmer's Delight | 확인 필요 | 층과 층을 잇는 밧줄(`farmersdelight:rope`) |
+| Quark | O | 층과 층을 잇는 밧줄(`quark:rope`). Quark 설정에서 Rope 기능이 켜져 있어야 함(기본값: 켜짐) |
 
-Farmer's Delight가 없으면 광산 차원이 생성되지 않습니다(데이터팩 오류).
+Quark의 Rope 기능을 끄면 광산 차원이 생성되지 않습니다(데이터팩 오류). 원본은 Farmer's Delight 밧줄이었지만, FC6에는 Farmer's Delight가 없어서 Quark 밧줄로 바꿨습니다.
 
 ## 설치
 
