@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cobblestone",
+          "weight": 670
+        },
+        {
+          "type": "minecraft:item",
+          "name": "society:geode",
+          "weight": 135
+        },
+        {
+          "type": "minecraft:item",
+          "name": "society:earth_crystal",
+          "weight": 8
+        }
+      ]
+    }
+  ]
+}

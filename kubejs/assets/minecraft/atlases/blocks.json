@@ -1,0 +1,409 @@
+{
+  "sources": [
+    {
+      "type": "single",
+      "resource": "minecraft:block/blackstone",
+      "sprite": "society:block/blackstone_boulder"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/blackstone_top",
+      "sprite": "society:block/blackstone_boulder_top"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/ancient_debris_top",
+      "sprite": "society:block/deepslate_iridium_ore"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/deepslate_gold_ore",
+      "sprite": "society:block/deepslate_sparkstone_ore"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/end_stone_bricks",
+      "sprite": "society:block/end_stone_boulder"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/end_stone",
+      "sprite": "society:block/end_stone_boulder_top"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/tuff",
+      "sprite": "society:block/geode_node"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/dark_oak_planks",
+      "sprite": "society:block/grimwood_supply_crate"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/barrel_top",
+      "sprite": "society:block/grimwood_supply_crate_top"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/packed_ice",
+      "sprite": "society:block/ice_boulder"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/blue_ice",
+      "sprite": "society:block/ice_boulder_top"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/ancient_debris_side",
+      "sprite": "society:block/iridium_ore"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/magma",
+      "sprite": "society:block/magma_geode_node"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/barrel_side",
+      "sprite": "society:block/oak_supply_crate"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/barrel_top",
+      "sprite": "society:block/oak_supply_crate_top"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/amethyst_block",
+      "sprite": "society:block/omni_geode_node"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/birch_planks",
+      "sprite": "society:block/palm_supply_crate"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/barrel_top",
+      "sprite": "society:block/palm_supply_crate_top"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/sandstone",
+      "sprite": "society:block/sandstone_boulder"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/sandstone_top",
+      "sprite": "society:block/sandstone_boulder_top"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/nether_gold_ore",
+      "sprite": "society:block/sparkstone_ore"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/spruce_planks",
+      "sprite": "society:block/spruce_supply_crate"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/barrel_top",
+      "sprite": "society:block/spruce_supply_crate_top"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/cobblestone",
+      "sprite": "society:block/stone_boulder"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/stone",
+      "sprite": "society:block/stone_boulder_top"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/crying_obsidian",
+      "sprite": "society:block/teleporter_bottom"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/respawn_anchor_side0",
+      "sprite": "society:block/teleporter_side"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/respawn_anchor_top_off",
+      "sprite": "society:block/teleporter_top"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/prismarine_crystals",
+      "sprite": "society:item/frozen_geode/aerinite"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/prismarine_shard",
+      "sprite": "society:item/frozen_geode/esperite"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/quartz",
+      "sprite": "society:item/frozen_geode/fairy_stone"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/diamond",
+      "sprite": "society:item/frozen_geode/fluorapatite"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/snowball",
+      "sprite": "society:item/frozen_geode/frozen_geode"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/ghast_tear",
+      "sprite": "society:item/frozen_geode/frozen_tear"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/ghast_tear",
+      "sprite": "society:item/frozen_geode/geminite"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/prismarine_crystals",
+      "sprite": "society:item/frozen_geode/ghost_crystal"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/prismarine_shard",
+      "sprite": "society:item/frozen_geode/hematite"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/quartz",
+      "sprite": "society:item/frozen_geode/kyanite"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/diamond",
+      "sprite": "society:item/frozen_geode/lunarite"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/echo_shard",
+      "sprite": "society:item/frozen_geode/marble"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/lapis_lazuli",
+      "sprite": "society:item/frozen_geode/ocean_stone"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/quartz",
+      "sprite": "society:item/frozen_geode/opal"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/prismarine_crystals",
+      "sprite": "society:item/frozen_geode/pyrite"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/prismarine_shard",
+      "sprite": "society:item/frozen_geode/soapstone"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/flint",
+      "sprite": "society:item/geode/allanite"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/raw_iron",
+      "sprite": "society:item/geode/calcite_gem"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/clay_ball",
+      "sprite": "society:item/geode/celestine"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/quartz",
+      "sprite": "society:item/geode/earth_crystal"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/firework_star",
+      "sprite": "society:item/geode/geode"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/brick",
+      "sprite": "society:item/geode/granite_slate"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/charcoal",
+      "sprite": "society:item/geode/jagoite"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/iron_nugget",
+      "sprite": "society:item/geode/jamborite"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/flint",
+      "sprite": "society:item/geode/limestone_pebble"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/raw_iron",
+      "sprite": "society:item/geode/malachite"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/clay_ball",
+      "sprite": "society:item/geode/mudstone"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/coal",
+      "sprite": "society:item/geode/nekoite"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/raw_copper",
+      "sprite": "society:item/geode/orpiment"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/slime_ball",
+      "sprite": "society:item/geode/petrified_slime"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/charcoal",
+      "sprite": "society:item/geode/sandstone_slate"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/iron_nugget",
+      "sprite": "society:item/geode/slate"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/egg",
+      "sprite": "society:item/geode/thunder_egg"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/mace",
+      "sprite": "society:item/geode_buster"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/lead",
+      "sprite": "society:item/magic_rope"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/ender_pearl",
+      "sprite": "society:item/magic_tunnel"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/blaze_powder",
+      "sprite": "society:item/magma_geode/baryte"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/magma_cream",
+      "sprite": "society:item/magma_geode/basalt_shard"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/raw_gold",
+      "sprite": "society:item/magma_geode/bixbyite"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/redstone",
+      "sprite": "society:item/magma_geode/dolomite"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/nether_brick",
+      "sprite": "society:item/magma_geode/fire_opal"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/quartz",
+      "sprite": "society:item/magma_geode/fire_quartz"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/gold_nugget",
+      "sprite": "society:item/magma_geode/helvite"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/blaze_powder",
+      "sprite": "society:item/magma_geode/jasper"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/magma_cream",
+      "sprite": "society:item/magma_geode/lemon_stone"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/fire_charge",
+      "sprite": "society:item/magma_geode/magma_geode"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/redstone",
+      "sprite": "society:item/magma_geode/neptunite"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/netherite_scrap",
+      "sprite": "society:item/magma_geode/pure_obsidian"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/netherite_scrap",
+      "sprite": "society:item/magma_geode/star_shards"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/gold_nugget",
+      "sprite": "society:item/magma_geode/tigerseye"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/firework_star",
+      "sprite": "society:item/omni_geode"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/prismarine_crystals",
+      "sprite": "society:item/prismatic_shard"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/redstone",
+      "sprite": "society:item/sparkstone"
+    }
+  ]
+}

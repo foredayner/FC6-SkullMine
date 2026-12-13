@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "society:omni_geode",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "society:prismatic_shard",
+          "weight": 2
+        }
+      ]
+    }
+  ]
+}
