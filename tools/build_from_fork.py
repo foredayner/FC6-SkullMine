@@ -9,8 +9,9 @@ kubejs/startup_scripts/skullmine and kubejs/server_scripts/skullmine are hand-wr
 What it changes on the way:
 - 9 floors: the cavern surface (cavern_top) plus one 16-block floor per cave biome, 144 blocks high.
 - No mobs: every spawner list is emptied, monster rooms and the mob structures are left out.
-- Only vanilla blocks, the Quark rope and the society blocks this pack registers are used in worldgen.
+- Only vanilla blocks and the society blocks this pack registers are used in worldgen.
 - Loot tables and tags only keep items this pack registers or vanilla items.
+- Rope columns get a torch on top of the rock that covers the rope, so ropes can be found.
 """
 import json
 import os
@@ -78,7 +79,7 @@ REPLACE = {
     "vintagedelight:salt": "minecraft:calcite",
     "minecraft:pale_moss_block": "minecraft:moss_block",
     "minecraft:pale_moss_carpet": "minecraft:moss_carpet",
-    "farmersdelight:rope": "quark:rope",  # FC6 has Quark, not Farmer's Delight
+    "farmersdelight:rope": "society:cavern_rope",  # our own rope, see skullmine_blocks.js
 }
 # Features that are left out of every biome.
 DROP_FEATURES = {
@@ -95,7 +96,7 @@ DROP_FEATURES = {
     "society:umbra_barrens/uni_geode",
     "society:glow_shrooms_extra",
 }
-OK_NAMESPACES = ("minecraft:", "society:", "quark:")
+OK_NAMESPACES = ("minecraft:", "society:")
 
 # Items this pack registers (keep in sync with startup_scripts/skullmine/skullmine_items.js).
 GEODE = ["allanite", "calcite_gem", "celestine", "granite_slate", "jagoite", "jamborite", "limestone_pebble",
@@ -106,12 +107,12 @@ MAGMA = ["baryte", "basalt_shard", "bixbyite", "dolomite", "fire_opal", "helvite
          "neptunite", "pure_obsidian", "star_shards", "tigerseye"]
 ITEMS = ["magic_rope", "magic_tunnel", "geode", "frozen_geode", "magma_geode", "omni_geode", "geode_buster",
          "prismatic_shard", "sparkstone"] + GEODE + FROZEN + MAGMA
-BLOCKS = ["skull_cavern_teleporter", "cavern_air", "iridium_ore", "deepslate_iridium_ore", "sparkstone_ore",
+BLOCKS = ["skull_cavern_teleporter", "cavern_air", "cavern_rope", "iridium_ore", "deepslate_iridium_ore", "sparkstone_ore",
           "deepslate_sparkstone_ore", "geode_node", "magma_geode_node", "omni_geode_node", "earth_crystal", "fire_quartz"]
 BLOCKS += [f"{t}_boulder" for t in ["stone", "ice", "sandstone", "blackstone", "end_stone"]]
 BLOCKS += [f"skull_{t}" for t in ["stone", "permafrost", "sandstone", "arid_sandstone", "blackstone", "end_stone"]]
 BLOCKS += [f"{t}_supply_crate" for t in ["oak", "spruce", "palm", "grimwood"]]
-BLOCK_ITEMS = [b for b in BLOCKS if b not in ("cavern_air",)]
+BLOCK_ITEMS = [b for b in BLOCKS if b not in ("cavern_air", "cavern_rope")]
 SOCIETY_IDS = {f"society:{i}" for i in ITEMS + BLOCKS}
 
 
@@ -262,6 +263,10 @@ def copy_configured(cid):
     path = cid.split(":", 1)[1]
     src = os.path.join(SRC_DATA, "worldgen", "configured_feature", path + ".json")
     data = replace_ids(load(src))
+    if os.path.basename(path).endswith("ladder") or os.path.basename(path) == "ladder_top":
+        # torch (marker) -> rock -> rope, placed downwards from the floor
+        data["config"]["layers"].insert(0, {"height": 1, "provider": {
+            "type": "minecraft:simple_state_provider", "state": {"Name": "minecraft:torch"}}})
     bad = foreign_ids(data, set())
     if bad:
         problems.append(f"configured_feature {cid}: {sorted(bad)}")

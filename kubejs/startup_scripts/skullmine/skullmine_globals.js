@@ -11,6 +11,7 @@ const $SkullMineRL = Java.loadClass("net.minecraft.resources.ResourceLocation");
 global.skullCavernDimension = "society:skull_cavern";
 global.skullMineHeight = 144; // build height of the cavern: surface + 8 floors of 16 blocks
 global.skullMineLastEntryTime = 18000; // no entering after midnight (dayTime % 24000)
+global.skullMineRope = "society:cavern_rope"; // rope block between floors
 global.skullCavernHardmode = false; // true: blocks placed in the cavern break again after 10 seconds
 
 // ---- helpers --------------------------------------------------------------------------------------------

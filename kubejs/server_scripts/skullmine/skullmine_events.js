@@ -106,7 +106,23 @@ BlockEvents.rightClicked("society:skull_cavern_teleporter", (e) => {
   if (global.isSkullCavern(level)) leaveSkullMine(player, server);
 });
 
-/** Sends a player into the cavern above their x/z and puts the way back under their feet. Returns false when refused. */
+/**
+ * The entrance: a 3x3 floor of skull stone at y with the teleporter in the middle, a torch on each corner and
+ * two blocks of air above it. y is three below the build limit so the torches fit.
+ */
+const buildSkullMineEntrance = (level, x, y, z) => {
+  for (let dx = -1; dx <= 1; dx++) {
+    for (let dz = -1; dz <= 1; dz++) {
+      let center = dx === 0 && dz === 0;
+      let corner = dx !== 0 && dz !== 0;
+      level.getBlock(x + dx, y, z + dz).set(center ? "society:skull_cavern_teleporter" : "society:skull_stone");
+      level.getBlock(x + dx, y + 1, z + dz).set(corner ? "minecraft:torch" : "minecraft:air");
+      level.getBlock(x + dx, y + 2, z + dz).set("minecraft:air");
+    }
+  }
+};
+
+/** Sends a player into the cavern above their x/z, onto the entrance with the way back under their feet. Returns false when refused. */
 const enterSkullMine = (player, server) => {
   let overworld = server.overworld();
   if (global.isSkullCavern(player.level)) {
@@ -125,9 +141,9 @@ const enterSkullMine = (player, server) => {
     player.stages.add("skull_cavern_intro");
     player.tell(Text.translatable("society.skullmine.intro").gold());
   }
-  player.teleportTo(cavern, x + 0.5, top, z + 0.5, [], player.yRot, player.xRot);
+  buildSkullMineEntrance(cavern, x, top - 3, z);
+  player.teleportTo(cavern, x + 0.5, top - 2, z + 0.5, [], player.yRot, player.xRot);
   player.persistentData.putInt("skullCavernEnterDay", global.getDay(cavern));
-  cavern.getBlock(x, top - 1, z).set("society:skull_cavern_teleporter");
   return true;
 };
 

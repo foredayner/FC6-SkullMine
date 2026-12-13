@@ -36,6 +36,15 @@
       {
         "height": 1,
         "provider": {
+          "type": "minecraft:simple_state_provider",
+          "state": {
+            "Name": "minecraft:torch"
+          }
+        }
+      },
+      {
+        "height": 1,
+        "provider": {
           "type": "minecraft:weighted_state_provider",
           "entries": [
             {
@@ -88,7 +97,7 @@
         "provider": {
           "type": "minecraft:simple_state_provider",
           "state": {
-            "Name": "quark:rope",
+            "Name": "society:cavern_rope",
             "Properties": {
               "east": "false",
               "north": "false",

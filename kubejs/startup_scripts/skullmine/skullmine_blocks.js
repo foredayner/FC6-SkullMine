@@ -6,7 +6,8 @@ console.info("[FC6-SkullMine] skullmine_blocks.js loaded");
 // - settings and helpers live in skullmine_globals.js;
 // - quark/atmospheric textures replaced with vanilla ones; Create/Oreganized ores replaced with vanilla ores;
 // - leaving the cavern gives no experience;
-// - the ropes between floors are Quark ropes (quark:rope) instead of Farmer's Delight ropes.
+// - the ropes between floors are our own society:cavern_rope (no support needed, climbable, unbreakable)
+//   instead of Farmer's Delight ropes; a torch on top of the rock marks where a rope is.
 
 // The Skull Cavern (ported from the 1.20.1 registerBlocks.js, globalBlockEntityHandlers.js,
 // skullCavernChunkManager.js, skullCavernSleep.js and globalServer.js; #16).
@@ -155,10 +156,14 @@ global.handleSkullCavernRegen = (level, block) => {
   let parity = global.getSkullChunkParity(level, block.getPos());
   if (!parity) return null;
   if (String(parity.getInt("toggleBit")) === global.getBlockProperty(block, "chunkbit")) return null;
-  let below = block.getPos().below(2);
-  let hasRope = String(level.getBlock(below).id) === "quark:rope";
+  let pos = block.getPos();
+  let ropeBelow = String(level.getBlock(pos.below()).id) === global.skullMineRope;
+  let hasRope = ropeBelow || String(level.getBlock(pos.below(2)).id) === global.skullMineRope;
   let newBlock = global.rollSkullCavernRock(Number(global.getBlockProperty(block, "type")), hasRope);
   block.set(newBlock);
+  // The torch that marks a rope comes back with the rock that covers it.
+  let above = level.getBlock(pos.above());
+  if (ropeBelow && String(above.id) === "minecraft:air") above.set("minecraft:torch");
   return newBlock;
 };
 
@@ -261,6 +266,20 @@ StartupEvents.registry("block", (e) => {
       .tagBlock("society:supply_crate")
       .tagBlock("society:skull_cavern_regens");
   });
+
+  // Rope between floors. Unlike Farmer's Delight or Quark ropes it needs nothing to hang from, so breaking the
+  // rock above it leaves it standing. Climbable through the minecraft:climbable tag; looks like a chain for now.
+  e.create(global.skullMineRope)
+    .box(6, 0, 6, 10, 16, 10)
+    .parentModel("minecraft:block/chain")
+    .defaultCutout()
+    .noCollision()
+    .notSolid()
+    .noDrops()
+    .unbreakable()
+    .soundType("chain")
+    .tagBlock("minecraft:climbable")
+    .noItem();
 
   e.create("society:cavern_air")
     .box(0, 0, 0, 0, 0, 0)

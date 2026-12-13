@@ -8,6 +8,7 @@
   "biome.society.lush_caverns": ":pick: Lush Caverns",
   "biome.society.skull_caves": ":pick: Skull Caves",
   "biome.society.umbra_barrens": ":pick: Umbra Barrens",
+  "block.society.cavern_rope": "Cavern Rope",
   "item.society.geode.description": "Something's inside! A Blacksmith can help break it open.",
   "item.society.geode_buster.description": "Right click with geode in offhand",
   "item.society.magic_rope.description": "Teleports you down a level in the Skull Cavern",
