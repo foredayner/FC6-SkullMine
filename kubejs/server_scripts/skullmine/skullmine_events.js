@@ -2,7 +2,7 @@ console.info("[FC6-SkullMine] skullmine_events.js loaded");
 
 // Taken from Sunlit Valley Idle (github.com/blouflashdb/sunlit-valley-idle, GPL-3.0),
 // kubejs/server_scripts/skullCavern/skullCavernEvents.js. Changes for FC6-SkullMine:
-// - /skullmine and /skullmine leave (skullmine_command.js) use enterSkullMine / leaveSkullMine below;
+// - /skullmine and /skullmine leave are registered at the end of this file (server scripts cannot write to global);
 // - no skill perks (Moon Rope), no hammer block, no hospital fee or debt, no intro note or escape rope;
 // - on-screen texts use the action bar instead of Embers Text API; mod sounds replaced with vanilla sounds;
 // - the frozen geode from geode nodes comes from the frozen floors instead of the winter season.
@@ -141,8 +141,6 @@ const leaveSkullMine = (player, server) => {
   global.teleportHome(player, server, player.level);
   return true;
 };
-global.enterSkullMine = enterSkullMine;
-global.leaveSkullMine = leaveSkullMine;
 
 const skullFaint = (player, server) => {
   player.persistentData.putInt("skullCavernEnterDay", -1);
@@ -270,4 +268,21 @@ BlockEvents.broken(["society:geode_node", "society:omni_geode_node"], (e) => {
   if (!global.isSkullCavern(level) || skullRockType(block) !== 1 || Math.random() > 0.1) return;
   block.popItem(Item.of("society:frozen_geode"));
   if (player) server.runCommandSilent(`playsound minecraft:entity.player.levelup block @a ${player.x} ${player.y} ${player.z} 0.5 1.5`);
+});
+
+// /skullmine        enter the Skull Cavern above where you stand (until midnight)
+// /skullmine leave  go back to your bed / world spawn
+// Test entrance: anyone may use it. It lives in this file because server scripts can read global but not write it.
+ServerEvents.commandRegistry((e) => {
+  const { commands: Commands } = e;
+  e.register(
+    Commands.literal("skullmine")
+      .requires((source) => source.hasPermission(0))
+      .executes((ctx) => (enterSkullMine(ctx.source.getPlayerOrException(), ctx.source.server) ? 1 : 0))
+      .then(
+        Commands.literal("leave").executes((ctx) =>
+          leaveSkullMine(ctx.source.getPlayerOrException(), ctx.source.server) ? 1 : 0
+        )
+      )
+  );
 });

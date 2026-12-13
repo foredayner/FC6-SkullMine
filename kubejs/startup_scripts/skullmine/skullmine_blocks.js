@@ -19,8 +19,10 @@ const $SkullChunkLoad = Java.loadClass("net.neoforged.neoforge.event.level.Chunk
 const $SkullSleep = Java.loadClass("net.neoforged.neoforge.event.entity.player.CanPlayerSleepEvent");
 const $SkullBedProblem = Java.loadClass("net.minecraft.world.entity.player.Player$BedSleepingProblem");
 
-const skullAirType = integerProperty.create("type", 0, 4);
-const skullAirChunkbit = integerProperty.create("chunkbit", 0, 1);
+// Was a shared const in Sunlit Valley's globalBlockEntityHandlers.js; loaded here because that file is not ported.
+const $SkullIntegerProperty = Java.loadClass("net.minecraft.world.level.block.state.properties.IntegerProperty");
+const skullAirType = $SkullIntegerProperty.create("type", 0, 4);
+const skullAirChunkbit = $SkullIntegerProperty.create("chunkbit", 0, 1);
 
 // Biome -> rock type of the cavern air (0 stone, 1 ice, 2 sandstone, 3 blackstone, 4 end stone).
 global.skullCavernRockTypes = {
